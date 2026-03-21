@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Papa from "papaparse";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 /* ═══════════════════════════════════════════════════════════
    CSS
@@ -1917,7 +1918,7 @@ export default function App(){
   const apiName=WRITING_APIS.find(a=>a.id===(config.writingApi||"claude"))?.name||"Claude";
 
   if(activeProposal){
-    return(<><style>{CSS}</style><ProposalWorkspace proposal={activeProposal} config={config} onSave={saveProposal} onClose={()=>setActiveProposal(null)}/></>);
+    return(<><style>{CSS}</style><ProposalWorkspace proposal={activeProposal} config={config} onSave={saveProposal} onClose={()=>setActiveProposal(null)}/><SpeedInsights /></>);
   }
 
   return(
@@ -1955,6 +1956,6 @@ export default function App(){
           </div>
         </div>
       </div>
-    </>
+    <SpeedInsights /></>
   );
 }
